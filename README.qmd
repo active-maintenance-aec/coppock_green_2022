@@ -7,6 +7,13 @@ format:
     toc: true
   pdf:
     output-file: coppock_green_2022_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
     toc: true
     toc-depth: 2
     number-sections: true
@@ -164,7 +171,12 @@ kbl <- status |>
   ) |>
   kable(booktabs = TRUE,
         caption = "Every script in the deposited archive, run against a reconstructed folder tree with and without the analysis-ready files the deposit ships.")
-latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "scale_down", "hold_position")))
+latex_only(kbl, function(k) k |> kable_styling(latex_options = c("striped", "hold_position"), font_size = 7) |>
+  column_spec(1, width = "4.2cm") |>
+  column_spec(2, width = "1.9cm") |>
+  column_spec(3, width = "1.5cm") |>
+  column_spec(4, width = "1.5cm") |>
+  column_spec(5, width = "4.2cm"))
 ```
 
 **The stripped run is the informative one.** With the shipped intermediates removed, the deposit cannot rebuild them, so nothing downstream runs. `study_1_mturk_cleaning.R` and `study_1_elite_cleaning.R` end in `write_rds(x, path = ...)`, and `path` was removed from readr in version 2.0, so both stop on their last line. `study_3_original_cleaning.R` stops earlier: `haven::read_sav` cannot parse the deposited SPSS file at all, returning "Failed to parse ... Unknown error", although `foreign::read.spss` reads the same bytes into a 1,020 by 98 data frame without difficulty. `studies_1_2_replications_lucid_cleaning.R` stops on `object 'age_1' not found`, which is a bug in the script rather than a change underneath it.
@@ -186,7 +198,11 @@ kbl <- overwrites |>
   ) |>
   kable(booktabs = TRUE,
         caption = "The analysis-ready files the deposit ships, by pass. The stripped pass withholds every one of them and records whether the deposit's own code rebuilds it; the as-shipped pass records each one a run writes over.")
-latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "scale_down", "hold_position")))
+latex_only(kbl, function(k) k |> kable_styling(latex_options = c("striped", "hold_position"), font_size = 8) |>
+  column_spec(1, width = "2.6cm") |>
+  column_spec(2, width = "4.8cm") |>
+  column_spec(3, width = "2.8cm") |>
+  column_spec(4, width = "2.2cm"))
 ```
 
 **One published column cannot be recovered from the deposit's clean data.** `study_1_elite_cleaning.R` builds the elite ideology variable with `recode(ideology, "c(1,9)='Liberal';2='Moderate';...")`, which is `car::recode` syntax, but the script never loads `car` and its own `library(tidyverse)` puts `dplyr::recode` in the way. `dplyr::recode` reads that specification as a single positional replacement, and the deposited `study_1_elite_cleaned.rds` accordingly records every elite respondent as "Other" or missing. Appendix table B.2 reports a real distribution for that column, so the deposit's clean data contradict the published table, and `r sum(gt$match == 0 & str_starts(gt$claim, "ideology"), na.rm = TRUE)` of the `r n_archive_fail` archive failures are that one column. The rewrite rebuilds the variable from the deposited wave 1 raw file and reproduces the published distribution exactly; see the Errata section.
@@ -292,7 +308,9 @@ kbl <- gt |>
   ) |>
   kable(booktabs = TRUE,
         caption = "Ground truth claims by section of the paper.")
-latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "scale_down", "hold_position")))
+latex_only(kbl, function(k) k |> kable_styling(latex_options = c("striped", "hold_position"), font_size = 7) |>
+  column_spec(1, width = "2.4cm") |>
+  column_spec(2:8, width = "1.2cm"))
 ```
 
 Coverage is checked against the article's own float list rather than against what the pipeline happens to produce: `build_ground_truth.R` enumerates every numbered table and figure in the paper and the appendix and stops if any float carrying data has no row. The floats with no rows are the ones with no numbers in them, namely the three theoretical diagrams, the enumeration of the 32 causal models in table A.1, and the reproduced treatment images in figure D.4.
@@ -313,7 +331,13 @@ kbl <- gt |>
             `Fault lies with` = defect_locus) |>
   kable(booktabs = TRUE,
         caption = "Every claim the archive or the rewrite does not match.")
-latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "scale_down", "hold_position")))
+latex_only(kbl, function(k) k |> kable_styling(latex_options = c("striped", "hold_position"), font_size = 8) |>
+  column_spec(1, width = "2.0cm") |>
+  column_spec(2, width = "3.8cm") |>
+  column_spec(3, width = "1.5cm") |>
+  column_spec(4, width = "1.3cm") |>
+  column_spec(5, width = "1.5cm") |>
+  column_spec(6, width = "2.0cm"))
 ```
 
 The `r n_rewrite_fail` rows the rewrite does not match, and the `r n_descriptive_fail` descriptive claims that do not hold, are set out in `coppock_green_2022_errata.pdf`. The `r n_archive_fail` the archive does not match are the elite ideology column, described above. `defect_locus` is required on every row carrying an adverse verdict, in either column and including a descriptive claim that fails, and a row that fails without one stops the build: an unexplained zero reads as a failure of this code, and here none of them is. The commonest reading of the column across this paper is that the archive fails where the rewrite succeeds, which is the deposit's clean data rather than either analysis.
@@ -340,7 +364,11 @@ kbl <- claims |>
   select(`Claim type`, Meaning, Tokens, `With a claim block`) |>
   kable(booktabs = TRUE,
         caption = "The extraction: every numeric token in the article and the appendix, classified by hand.")
-latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "scale_down", "hold_position")))
+latex_only(kbl, function(k) k |> kable_styling(latex_options = c("striped", "hold_position"), font_size = 8) |>
+  column_spec(1, width = "2.6cm") |>
+  column_spec(2, width = "6.5cm") |>
+  column_spec(3, width = "1.3cm") |>
+  column_spec(4, width = "1.8cm"))
 ```
 
 The extraction covers digits and spelled-out numbers alike; "the experiment was conducted three times" and "all five categories" are claims no token scan sees. The four op-eds the appendix reproduces carry `r sum(as.integer(str_extract(claims$notes[str_starts(claims$claim_id, "app_b_oped")], "^\\d+")))` numeric tokens between them, all of them the newspapers' own figures, and they get one row each rather than one row per token. Each published float's cells are compared one by one in the ground truth and summarised in the extraction by a single coverage row, which is what the float coverage figures above report.
@@ -382,7 +410,9 @@ scripts <- tribble(
 stopifnot(setequal(scripts$Script, list.files(here::here("maintained"), pattern = "[.]R$")))
 kbl <- kable(scripts, booktabs = TRUE,
              caption = "The maintained rewrite, script by script.")
-latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "hold_position")))
+latex_only(kbl, function(k) k |> kable_styling(latex_options = c("striped", "hold_position"), font_size = 8) |>
+  column_spec(1, width = "5.5cm") |>
+  column_spec(2, width = "8.3cm"))
 ```
 
 ## What changed and why

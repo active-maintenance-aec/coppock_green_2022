@@ -720,17 +720,17 @@ recorded value is reproducible even though the deposit’s own run is not.
 
 # R environment
 
-| Component  | Version |
-|:-----------|:--------|
-| R          | 4.6.2   |
-| tidyverse  | 2.0.0   |
-| estimatr   | 2.0.1   |
-| rsample    | 1.3.2   |
-| metafor    | 5.2.1   |
-| janitor    | 2.2.1   |
-| kableExtra | 1.4.1   |
-| knitr      | 1.52    |
-| here       | 1.0.2   |
+| Component  | Version    |
+|:-----------|:-----------|
+| R          | 4.6.1      |
+| tidyverse  | 2.0.0      |
+| estimatr   | 2.0.1.9000 |
+| rsample    | 1.3.2      |
+| metafor    | 5.0.1      |
+| janitor    | 2.2.1      |
+| kableExtra | 1.4.1      |
+| knitr      | 1.52       |
+| here       | 1.0.2      |
 
 Versions this report was built against.
 
