@@ -141,11 +141,11 @@ sample that the body text and appendix table C.3 identify as Lucid. The
 numbers themselves are right, which is why no value comparison could
 have found them. All 9 are set out as 8 entries in
 `coppock_green_2022_errata.pdf` at the root of this repository, one
-entry per published sentence. The note carries 11 entries in all: entry
+entry per published sentence. The note carries 12 entries in all: entry
 9 supplies two figure cross-references the appendix omits, entry 10
-corrects the table a cross-reference names, and entry 11 the unit on a
-significance threshold, none of which a value comparison could have
-found either.
+corrects the table a cross-reference names, entry 11 the unit on a
+significance threshold, and entry 12 a page range in the reference list,
+none of which a value comparison could have found either.
 
 The deposited archive does worse. On the 309 quantities a deposited
 script produces at all, it reproduces 302 and fails 7. The extra
@@ -304,7 +304,7 @@ Two kinds of correction, kept apart because they are different things.
 **Sentences in the published article that its own data do not support**,
 together with one that refers to figures it never names, are in
 `coppock_green_2022_errata.pdf` at the root of this repository, which
-lists eleven of them, computes every corrected value from
+lists twelve of them, computes every corrected value from
 `maintained/output/` when it is rendered, and changes no conclusion of
 the article. An entry it carried until 2026-08-14 was removed: an
 endpoint it corrected turned out to be a misreading of the published
@@ -403,7 +403,8 @@ agreeing.
 
 Neither changes a quantity, which is why the errata note was first
 written without them. Both were filed on 2026-10-31 as entries 10 and
-11, on the same footing as entry 9’s cross-reference.
+11, on the same footing as entry 9’s cross-reference. Entry 12, the page
+range of Singer (1966) in the reference list, was added on 2026-12-19.
 
 **A cross-reference in the appendix (entry 10).** Appendix section A.2
 says the elaboration “blow\[s\] up the possible number of graphs from

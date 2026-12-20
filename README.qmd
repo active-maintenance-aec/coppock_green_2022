@@ -89,7 +89,7 @@ n_blocks <- sum(claims$needs_block)
 # the numbering, because a second copy is how the two would come to disagree.
 spine <- read_csv(here::here("errata_entries.csv"), show_col_types = FALSE)
 errata_entries <- nrow(spine)
-errata_value <- sum(!spine$class %in% c("cross_reference", "wording"))
+errata_value <- sum(!spine$class %in% c("cross_reference", "wording", "bibliographic"))
 spell_errata <- function(n) {
   words <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
              "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
@@ -144,7 +144,7 @@ Of `r n_claims` published quantities recorded in the ground truth, the rewrite r
 
 The `r n_rewrite_fail` failures are all the article disagreeing with itself, and every one of them is a sentence rather than a table cell. The pooled indirect-to-direct effect ratio is printed with the wrong sign, in the results section and again in the discussion. The body text gives an average correlation of .29 where table 1 gives .30 for the same underlying `r sprintf("%.4f", t1$within_domain[t1$sample == "MTurk sample"])`. Two graduate degree shares and one standard error are stated at a rounding their own tables contradict. And study 2's design paragraph counts three nontarget outcome measures where the table and the results paragraph both have four.
 
-`r n_descriptive_fail` of the descriptive claims also fail, and they are the same mislabel twice: the inconsistency rates behind study 4 and the top panel of table 4 are both attributed to MTurk, and both come from the study 2 original sample that the body text and appendix table C.3 identify as Lucid. The numbers themselves are right, which is why no value comparison could have found them. All `r n_rewrite_fail + n_descriptive_fail` are set out as `r errata_value` entries in `coppock_green_2022_errata.pdf` at the root of this repository, one entry per published sentence. The note carries `r errata_entries` entries in all: entry 9 supplies two figure cross-references the appendix omits, entry 10 corrects the table a cross-reference names, and entry 11 the unit on a significance threshold, none of which a value comparison could have found either.
+`r n_descriptive_fail` of the descriptive claims also fail, and they are the same mislabel twice: the inconsistency rates behind study 4 and the top panel of table 4 are both attributed to MTurk, and both come from the study 2 original sample that the body text and appendix table C.3 identify as Lucid. The numbers themselves are right, which is why no value comparison could have found them. All `r n_rewrite_fail + n_descriptive_fail` are set out as `r errata_value` entries in `coppock_green_2022_errata.pdf` at the root of this repository, one entry per published sentence. The note carries `r errata_entries` entries in all: entry 9 supplies two figure cross-references the appendix omits, entry 10 corrects the table a cross-reference names, entry 11 the unit on a significance threshold, and entry 12 a page range in the reference list, none of which a value comparison could have found either.
 
 The deposited archive does worse. On the `r n_archive_verifiable` quantities a deposited script produces at all, it reproduces `r n_archive_match` and fails `r n_archive_fail`. The extra failures are one appendix table column that the deposit's own clean data destroys before any analysis script sees it, described below.
 
@@ -275,7 +275,7 @@ The `r sprintf("%.1f%%", 100 * ratios$conf_high[ratios$sample == "Lucid"])` this
 
 ## Two appendix findings filed late
 
-Neither changes a quantity, which is why the errata note was first written without them. Both were filed on 2026-10-31 as entries 10 and 11, on the same footing as entry 9's cross-reference.
+Neither changes a quantity, which is why the errata note was first written without them. Both were filed on 2026-10-31 as entries 10 and 11, on the same footing as entry 9's cross-reference. Entry 12, the page range of Singer (1966) in the reference list, was added on 2026-12-19.
 
 **A cross-reference in the appendix (entry 10).** Appendix section A.2 says the elaboration "blow[s] up the possible number of graphs from the 32 in Table 1 to 256". The 32 are enumerated in appendix table A.1; table 1 of the main text reports levels of static constraint. The count itself is right, and the reference points at the wrong table.
 

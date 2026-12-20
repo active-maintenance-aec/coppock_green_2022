@@ -293,6 +293,18 @@ entries <- tribble(
     "p < .0005, a threshold the article uses nowhere. The claim the sentence makes holds at the ",
     "0.05 level: Table C.4 gives p = {r3(c4_ineq_p['Original'])} in the original sample and ",
     "p = {r3(c4_ineq_p['Replication'])} in the replication. Only the unit on the threshold is wrong."),
+  NA_character_, NA_character_,
+
+  # Entry 12 was added 2026-12-19, after the note was public, so it takes the next free number.
+  12, "bibliographic", "reference_audit", "brief",
+  "The page range of Singer (1966)",
+  "p. 738",
+  "New York: Academic, [[48--75]].",
+  "New York: Academic, [[47--73]].",
+  paste("The volume's own table of contents puts the chapter's first section on page 48, its",
+        "references on page 72, and the next chapter's first section on page 76. Crossref, doi 10.1016/b978-1-4832-2828-0.50007-6, and the reference list of",
+        "Bednar, Bramson, Jones-Rooy, and Page (2010), doi 10.1177/1043463110374501, both give",
+        "47 to 73."),
   NA_character_, NA_character_
 ) |>
   mutate(across(c(title, published, corrected, note, claim_ids, corrected_values), as.character))
@@ -376,7 +388,7 @@ emit <- function(n) {
 
 This note lists `r spell(nrow(entries))` misstatements in "Do Belief Systems Exhibit Dynamic Constraint?", published in *The Journal of Politics* 84(2), 725--738, doi [10.1086/716294](https://doi.org/10.1086/716294). **None of them changes a conclusion of the article.** The finding that treatments which move a target attitude leave nontarget attitudes untouched is unaffected: the pooled indirect effect is small and statistically indistinguishable from zero on either the published figure or the corrected one, and every estimate in tables 1 through 4 reproduces exactly.
 
-The first two are the same pooled ratio, printed with the wrong sign in the results section and again in the discussion. The next two attach real estimates to the wrong sample. Four more are counts and roundings that disagree with the article's own tables. The last supplies two cross-references the appendix omits.
+The first two are the same pooled ratio, printed with the wrong sign in the results section and again in the discussion. The next four are counts and roundings that disagree with the article's own tables. Two more attach real estimates to the wrong sample. Entries 9 and 10 are appendix cross-references, one that names no figure and one that names the wrong table. The last two are the unit on a significance threshold and a page range in the reference list.
 
 Every corrected value below is computed from the deposited data at the time this document is rendered; bold marks the tokens that change. The interval endpoints quoted alongside a corrected point estimate are left exactly as the article prints them, because each is one draw of an unseeded bootstrap and every one of them falls inside the range that bootstrap produces. The code and output supporting each correction are at [github.com/active-maintenance-aec/coppock_green_2022](https://github.com/active-maintenance-aec/coppock_green_2022).
 
