@@ -89,7 +89,20 @@ pooled_range <- function(quantity_name, sims) {
   c(low = 100 * row$mc_low, high = 100 * row$mc_high)
 }
 
+# The deposit ships 10 bootstrap resamples and the rewrite uses 1,000. Entry 1's
+# note leans on both, so each claim it makes about them is asserted here.
 pooled_estimate_10 <- pooled_range("estimate", 10)
+pooled_low_10 <- pooled_range("conf_low", 10)
+pooled_high_10 <- pooled_range("conf_high", 10)
+estimate_runs <- dispersion |> filter(quantity == "estimate", sims_setting == 10)
+share_positive_10 <- 100 * estimate_runs$share_positive
+stopifnot(
+  pooled_estimate < 0, share_positive_10 > 0,
+  pooled_range("estimate", 1000)["high"] < 0,
+  1.4 > pooled_estimate_10["high"],
+  -8 > pooled_low_10["low"], -8 < pooled_low_10["high"],
+  6 > pooled_high_10["low"], 6 < pooled_high_10["high"]
+)
 
 mturk_within <- t1$within_domain[t1$sample == "MTurk sample"]
 
@@ -162,15 +175,18 @@ entries <- tribble(
     "nontarget effect to the precision-weighted average target effect: ",
     "{r1(ratio('MTurk', 'estimate'))}% on MTurk, {r1(ratio('Elite', 'estimate'))}% among ",
     "elites and {r1(ratio('Lucid', 'estimate'))}% on Lucid. The deposited ",
-    "`in_text_numbers.R` pools them with `rmeta::meta.summaries`, which passes no `method` ",
-    "argument and is therefore an inverse-variance fixed-effect meta-analysis. Two of the ",
-    "three inputs are near zero and the third is negative with the second-smallest standard ",
-    "error, so no pooling at these weights can land above zero; running the deposited code ",
-    "today gives {r1(archive_pooled)}%. The published interval endpoints are left as printed ",
-    "because they fall inside the range the unseeded bootstrap produces, which the point ",
-    "estimate does not: over repeated runs at the resample count the deposit ships, the ",
-    "pooled estimate lies between {r1(pooled_estimate_10['low'])}% and ",
-    "{r1(pooled_estimate_10['high'])}%."),
+    "`in_text_numbers.R` pools them with `rmeta::meta.summaries` and passes no `method` ",
+    "argument, so the pool is an inverse-variance fixed-effect meta-analysis. Each weight ",
+    "comes from a bootstrap standard error. With standard errors from 1,000 resamples the ",
+    "weights are stable and the pooled estimate is {r1(pooled_estimate)}%. The deposit ",
+    "ships 10 resamples, so its weights are noisy: in ",
+    "{format(estimate_runs$mc_reps, big.mark = ',')} simulated runs at that count, ",
+    "{r0(share_positive_10)}% of pooled estimates are above zero, and the 95% Monte Carlo ",
+    "interval of the estimates runs from {r1(pooled_estimate_10['low'])}% to ",
+    "{r1(pooled_estimate_10['high'])}%. The published 1.4% lies above that interval; the ",
+    "recorded run of the deposited code gave {r1(archive_pooled)}%. The published interval ",
+    "endpoints are left as printed because each falls inside its own 95% Monte Carlo ",
+    "interval at 10 resamples, which the published point estimate does not."),
   "s1_ratio_pooled", r1(pooled_estimate),
 
   2, "quantity", "pipeline", "full",

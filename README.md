@@ -358,12 +358,15 @@ average target effect, together with their respondent-level bootstrap
 standard errors. The deposited `in_text_numbers.R` pools them with
 `rmeta::meta.summaries` and passes no `method` argument, so it is an
 inverse-variance fixed-effect meta-analysis and
-`metafor::rma(method = "FE")` is the maintained equivalent. Two of the
-three inputs are near zero and the third, Lucid, is negative with the
-second-smallest standard error, so an inverse-variance pool of 0.8%,
-6.4% and -9.4% cannot land above zero at these weights. The published
-interval is the one this repository computes; the published point
-estimate is not.
+`metafor::rma(method = "FE")` is the maintained equivalent. With
+standard errors from 1,000 resamples the weights are stable, and the
+pool of 0.8%, 6.4%, and -9.4% is -1.7%. The deposit ships 10 resamples,
+so its weights are noisy: in 4,000 simulated runs at that count, 7% of
+pooled estimates are above zero, and the 95% Monte Carlo interval of the
+estimates runs from -5.1% to 0.4%. The published 1.4% lies above that
+interval. The published interval endpoints, -8% and 6%, differ from the
+stable-weight values in the table but each falls inside its own 95%
+Monte Carlo interval at 10 resamples.
 
 Neither the archive nor the article sets a seed, so no interval endpoint
 in this paper is a fixed quantity: each is one draw of a bootstrap

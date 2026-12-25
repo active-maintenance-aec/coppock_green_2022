@@ -63,6 +63,8 @@ output_file <- function(file) {
 }
 
 pool <- output_file("text_pooled_ratio_metaanalysis.csv")
+dispersion <- output_file("text_pooled_ratio_dispersion.csv")
+runs_10 <- dispersion |> filter(quantity == "estimate", sims_setting == 10)
 ratios <- output_file("text_precision_weighted_averages.csv") |> filter(quantity == "ratio")
 draws <- output_file("text_precision_weighted_averages_draws.csv")
 f4 <- output_file("figure_4_dynamic_constraint_estimates.csv")
@@ -249,7 +251,7 @@ kbl <- bind_rows(
 latex_only(kbl, function(k) kable_styling(k, latex_options = c("striped", "hold_position")))
 ```
 
-The three inputs are the sample-specific ratios of the precision-weighted average nontarget effect to the precision-weighted average target effect, together with their respondent-level bootstrap standard errors. The deposited `in_text_numbers.R` pools them with `rmeta::meta.summaries` and passes no `method` argument, so it is an inverse-variance fixed-effect meta-analysis and `metafor::rma(method = "FE")` is the maintained equivalent. Two of the three inputs are near zero and the third, Lucid, is negative with the second-smallest standard error, so an inverse-variance pool of `r sprintf("%.1f%%", 100 * ratios$estimate[ratios$sample == "MTurk"])`, `r sprintf("%.1f%%", 100 * ratios$estimate[ratios$sample == "Elite"])` and `r sprintf("%.1f%%", 100 * ratios$estimate[ratios$sample == "Lucid"])` cannot land above zero at these weights. The published interval is the one this repository computes; the published point estimate is not.
+The three inputs are the sample-specific ratios of the precision-weighted average nontarget effect to the precision-weighted average target effect, together with their respondent-level bootstrap standard errors. The deposited `in_text_numbers.R` pools them with `rmeta::meta.summaries` and passes no `method` argument, so it is an inverse-variance fixed-effect meta-analysis and `metafor::rma(method = "FE")` is the maintained equivalent. With standard errors from 1,000 resamples the weights are stable, and the pool of `r sprintf("%.1f%%", 100 * ratios$estimate[ratios$sample == "MTurk"])`, `r sprintf("%.1f%%", 100 * ratios$estimate[ratios$sample == "Elite"])`, and `r sprintf("%.1f%%", 100 * ratios$estimate[ratios$sample == "Lucid"])` is `r sprintf("%.1f%%", 100 * pool$estimate[pool$model == "Fixed effects"])`. The deposit ships 10 resamples, so its weights are noisy: in `r format(runs_10$mc_reps, big.mark = ",")` simulated runs at that count, `r sprintf("%.0f%%", 100 * runs_10$share_positive)` of pooled estimates are above zero, and the 95% Monte Carlo interval of the estimates runs from `r sprintf("%.1f%%", 100 * runs_10$mc_low)` to `r sprintf("%.1f%%", 100 * runs_10$mc_high)`. The published 1.4% lies above that interval. The published interval endpoints, -8% and 6%, differ from the stable-weight values in the table but each falls inside its own 95% Monte Carlo interval at 10 resamples.
 
 Neither the archive nor the article sets a seed, so no interval endpoint in this paper is a fixed quantity: each is one draw of a bootstrap quantile, and how variable a draw depends on how many resamples went into it. That variability is measured rather than assumed, by resampling the saved draws and recomputing the endpoint.
 
